@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="Aadidev Attendance Manager — student attendance and analytics">
+  <title>Aadidev Attendance Manager</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">A</div><div><strong>AADIDEV</strong><small>ATTENDANCE MANAGER</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item" data-view="attendance"><span>✓</span> Daily attendance</button>
+      <button class="nav-item" data-view="students"><span>♙</span> Students & groups</button>
+      <button class="nav-item" data-view="reports"><span>▤</span> Reports & analytics</button>
+      <div class="side-bottom"><div class="local-note"><span class="status-dot"></span><div><b>Local workspace</b><small>Data saved in this browser</small></div></div><small class="version">Version 1.0 · AADIDEV VIDHAYA PEETA</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow">AADIDEV VIDHAYA PEETA</div><h1 id="page-title">Dashboard</h1></div><div class="top-actions"><span class="today-label" id="today-label"></span><button class="btn btn-primary" id="quick-attendance">＋ Mark attendance</button></div></header>
+      <section id="view-dashboard" class="view active">
+        <div class="welcome"><div><div class="eyebrow light">ATTENDANCE OVERVIEW</div><h2>Good day. Let's keep attendance on track.</h2><p>Monitor student presence, review trends and identify attendance shortages.</p></div><div class="welcome-icon">▥</div></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-label">Total students</div><div class="stat-value" id="stat-students">0</div><div class="stat-foot">In your student register</div></article>
+          <article class="stat-card"><div class="stat-label">Marked today</div><div class="stat-value" id="stat-marked">0</div><div class="stat-foot">Attendance entries recorded</div></article>
+          <article class="stat-card"><div class="stat-label">Present today</div><div class="stat-value" id="stat-present">0</div><div class="stat-foot">Students marked present</div></article>
+          <article class="stat-card"><div class="stat-label">Below threshold</div><div class="stat-value" id="stat-shortage">0</div><div class="stat-foot">Based on selected threshold</div></article>
+        </div>
+        <div class="content-grid"><article class="panel"><div class="panel-head"><div><h3>Today's attendance</h3><p>Current date summary</p></div><button class="btn btn-quiet" data-goto="attendance">Open register →</button></div><div id="today-summary" class="empty-state">No attendance has been recorded today.</div></article><article class="panel"><div class="panel-head"><div><h3>Attendance settings</h3><p>Configure your shortage threshold</p></div></div><label class="field-label" for="dashboard-threshold">Minimum attendance percentage</label><select id="dashboard-threshold" class="control"><option value="75">75%</option><option value="80">80%</option><option value="85">85%</option><option value="90">90%</option></select><p class="helper">Students below this percentage will appear in the shortage report.</p><div class="tip-box">Your data is stored in this browser. Export a backup regularly, especially before changing devices or clearing browser data.</div></article></div>
+        <article class="panel"><div class="panel-head"><div><h3>Recent attendance records</h3><p>Latest dates with saved attendance</p></div><button class="btn btn-quiet" data-goto="reports">View reports →</button></div><div id="recent-records" class="empty-state">No records yet.</div></article>
+      </section>
+      <section id="view-attendance" class="view">
+        <div class="panel"><div class="toolbar"><div class="toolbar-left"><div><label class="field-label" for="attendance-date">Attendance date</label><input class="control" type="date" id="attendance-date"></div><div><label class="field-label" for="attendance-group">Group</label><select class="control" id="attendance-group"><option value="all">All groups</option></select></div></div><div class="toolbar-right"><button class="btn btn-outline" id="mark-all-present">Mark all present</button><button class="btn btn-primary" id="save-attendance">Save attendance</button></div></div><div class="attendance-counts" id="attendance-counts"></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Admission / Roll no.</th><th>Group</th><th>Attendance status</th></tr></thead><tbody id="attendance-body"></tbody></table></div><div class="table-footer"><span id="attendance-hint">Choose a date and mark each student's status.</span><button class="btn btn-primary" id="save-attendance-bottom">Save attendance</button></div></div>
+      </section>
+      <section id="view-students" class="view">
+        <div class="panel"><div class="panel-head"><div><h3>Student register</h3><p>Add students individually or import a CSV file.</p></div><div class="button-row"><button class="btn btn-outline" id="download-template">Download CSV template</button><label class="btn btn-outline file-button">Import CSV<input type="file" id="import-students" accept=".csv,text/csv" hidden></label><button class="btn btn-primary" id="add-student">＋ Add student</button></div></div><div class="toolbar compact"><input class="control search-control" id="student-search" placeholder="Search name, roll number or group"><select class="control" id="student-group-filter"><option value="all">All groups</option></select><span class="muted" id="student-count"></span></div><div class="table-wrap"><table><thead><tr><th>Student name</th><th>Admission / Roll no.</th><th>Group</th><th>Actions</th></tr></thead><tbody id="students-body"></tbody></table></div></div>
+        <div class="panel"><div class="panel-head"><div><h3>Manage groups</h3><p>Create groups or divisions used by your institution.</p></div></div><div class="group-manager"><input class="control" id="new-group" placeholder="Enter group name"><button class="btn btn-outline" id="add-group">Add group</button></div><div id="group-chips" class="chips"></div></div>
+      </section>
+      <section id="view-reports" class="view">
+        <div class="panel"><div class="panel-head"><div><h3>Attendance report</h3><p>Choose a period to calculate attendance percentages.</p></div><button class="btn btn-outline" id="export-report">Export report CSV</button></div><div class="report-filters"><div><label class="field-label" for="report-from">From date</label><input class="control" type="date" id="report-from"></div><div><label class="field-label" for="report-to">To date</label><input class="control" type="date" id="report-to"></div><div><label class="field-label" for="report-group">Group</label><select class="control" id="report-group"><option value="all">All groups</option></select></div><div><label class="field-label" for="report-threshold">Shortage threshold</label><select class="control" id="report-threshold"><option value="75">75%</option><option value="80">80%</option><option value="85">85%</option><option value="90">90%</option></select></div><button class="btn btn-primary" id="generate-report">Generate</button></div><div class="report-summary" id="report-summary"></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Group</th><th>Working days marked</th><th>Present</th><th>Absent</th><th>Leave</th><th>Attendance %</th><th>Remark</th></tr></thead><tbody id="report-body"></tbody></table></div></div>
+        <div class="panel"><div class="panel-head"><div><h3>Backup & restore</h3><p>Keep a copy of your student register and attendance records.</p></div></div><div class="backup-row"><div><b>Download full backup</b><p>Export students, groups and all attendance records as a JSON file.</p></div><button class="btn btn-outline" id="backup-data">Download backup</button></div><div class="backup-row"><div><b>Restore from backup</b><p>Replace the current browser data with a previously downloaded backup.</p></div><label class="btn btn-outline file-button">Choose backup<input type="file" id="restore-data" accept=".json,application/json" hidden></label></div></div>
+      </section>
+      <footer class="footer">AADIDEV ATTENDANCE MANAGER <span>·</span> Built for AADIDEV VIDHAYA PEETA</footer>
+    </main>
+  </div>
+  <dialog id="student-dialog"><form method="dialog" id="student-form"><div class="dialog-head"><div><h3 id="student-dialog-title">Add student</h3><p>Enter the student's details.</p></div><button class="icon-btn" value="cancel" aria-label="Close">×</button></div><input type="hidden" id="edit-student-id"><label class="field-label" for="student-name">Student name *</label><input class="control" id="student-name" required maxlength="100" placeholder="Full name"><label class="field-label" for="student-roll">Admission / Roll number</label><input class="control" id="student-roll" maxlength="50" placeholder="Optional"><label class="field-label" for="student-group">Group *</label><select class="control" id="student-group" required></select><div class="dialog-actions"><button class="btn btn-outline" value="cancel">Cancel</button><button class="btn btn-primary" id="save-student" value="save">Save student</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
